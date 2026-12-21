@@ -1,3 +1,11 @@
+const controxity = require("./vendor/controxity");
+
+controxity.init({
+  key: process.env.CONTROXITY_KEY || "",
+  url: process.env.CONTROXITY_URL || "",
+  version: process.env.CONTROXITY_VERSION || "",
+});
+
 const express = require("express");
 const { total, applyCoupon } = require("./cart");
 
@@ -17,6 +25,9 @@ app.post("/checkout", (req, res) => {
 app.get("/controxity-test", () => {
   throw new Error("Controxity test");
 });
+
+// After all routes, so errors they throw are reported.
+app.use(controxity.express());
 
 const port = process.env.PORT || 3000;
 if (require.main === module) {
