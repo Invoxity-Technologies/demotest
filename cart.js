@@ -1,7 +1,8 @@
 // Cart maths. Contains a deliberate bug for Controxity to find and fix:
 // total() crashes when the cart has no items (items is undefined).
 function total(cart) {
-  return cart.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const items = cart && Array.isArray(cart.items) ? cart.items : [];
+  return items.reduce((sum, item) => sum + item.price * item.qty, 0);
 }
 
 function applyCoupon(amount, coupon) {
