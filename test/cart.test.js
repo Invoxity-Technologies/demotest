@@ -6,6 +6,11 @@ test("total adds price times quantity", () => {
   assert.strictEqual(total({ items: [{ price: 10, qty: 2 }, { price: 5, qty: 1 }] }), 25);
 });
 
+test("total of a cart with no items is 0", () => {
+  assert.strictEqual(total({}), 0);
+  assert.strictEqual(total(undefined), 0);
+});
+
 test("HALF coupon halves the amount", () => {
   assert.strictEqual(applyCoupon(40, "HALF"), 20);
 });
