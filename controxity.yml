@@ -1,0 +1,16 @@
+# Controxity: how the fixer checks a fix here. Read before each fix, from the code as it stands.
+# Reference: /docs/controxity-yml
+install: npm install
+test: npm test
+# What the fixer must never change, or only with a person's yes (auth, payments, migrations and secrets are already):
+# protected:
+#   - path: src/content/**
+#     why: Checked by hand. Never edited by AI.
+#   - path: src/pricing.ts
+#     mode: review
+# How a version goes live: `npx controxity deploy` runs this command in a clean copy of the commit (so what
+# you're still editing never goes live), waits for health, goes back if it isn't healthy, and tells Controxity.
+# The helper on your server and Controxity's own deploys run the same command. Reference: /docs/deploy
+# deploy:
+#   production: sh scripts/deploy.sh
+#   health: https://your-app.example/health
