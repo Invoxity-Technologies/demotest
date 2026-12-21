@@ -10,6 +10,11 @@ test("HALF coupon halves the amount", () => {
   assert.strictEqual(applyCoupon(40, "HALF"), 20);
 });
 
+test("server loads with Controxity wired in and no key set", () => {
+  const app = require("../server");
+  assert.strictEqual(typeof app.use, "function");
+});
+
 test("unknown coupon changes nothing", () => {
   assert.strictEqual(applyCoupon(40, "NOPE"), 40);
 });
